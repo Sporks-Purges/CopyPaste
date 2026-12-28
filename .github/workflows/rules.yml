@@ -2,7 +2,7 @@ name: Rules
 
 on:
   push:
-    branches: [main]
+    branches: [main, ci/all-systems]
   pull_request:
   schedule:
     - cron: "41 5 * * *"
