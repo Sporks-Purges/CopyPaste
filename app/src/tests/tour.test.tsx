@@ -391,6 +391,7 @@ describe("opening the app while it is already running", () => {
       const { invoke } = await import("@tauri-apps/api/core");
       render(<Welcome />);
 
+      await screen.findByText(bound ? "Waiting for you to try it…" : "That shortcut is taken");
       const history = await screen.findByRole("button", { name: "Show history" });
       await waitFor(() => expect(history).toHaveFocus());
       await userEvent.keyboard("{Enter}");
